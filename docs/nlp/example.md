@@ -28,15 +28,26 @@ A real study would usually run against Athena, but the commands are nearly ident
 
 You'll need:
 - [Cumulus Library](https://docs.smarthealthit.org/cumulus/library/) installed
-  (`pip install cumulus-library`)
-- A local checkout of the 
-- [Cumulus Library repository](https://github.com/smart-on-fhir/cumulus-library),
-  which holds the synthetic notes and the Docker file for local models
-- A local checkout of the [Cumulus ETL repository](https://github.com/smart-on-fhir/cumulus-etl),
-  which holds the Docker Compose file we'll use to upload notes for chart review
-  (see the [ETL setup docs](https://docs.smarthealthit.org/cumulus/etl/) for more)
+  (`pip install cumulus-library`), to run the NLP
+- [Cumulus ETL](https://docs.smarthealthit.org/cumulus/etl/), to upload notes to Label Studio
+  for chart review
 
-For the rest of this guide, we'll assume your checkouts are at `~/cumulus-library` and 
+To keep this walkthrough simple, we'll work from local checkouts of both the
+[Cumulus Library repository](https://github.com/smart-on-fhir/cumulus-library)
+and the [Cumulus ETL repository](https://github.com/smart-on-fhir/cumulus-etl).
+The Library checkout gives us easy paths to the synthetic notes
+and the Docker Compose file for local models,
+and the ETL checkout gives us its Docker Compose setup.
+Neither checkout is strictly required:
+the synthetic notes also ship inside the installed `cumulus-library` package,
+and Cumulus ETL can be run with a plain `docker run` command.
+But the checkouts keep the commands below short.
+
+{: .note }
+Some sites have one team that runs Cumulus ETL and another that works on NLP studies.
+If that's you, the chart review upload step below is the part to coordinate with your ETL team.
+
+For the rest of this guide, we'll assume your checkouts are at `~/cumulus-library` and
 `~/cumulus-etl`.
 We'll also keep the files we create along the way (NLP results, chart review exports)
 in one working folder.
