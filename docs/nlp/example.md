@@ -137,6 +137,7 @@ cumulus-library build \
 ```
 
 (If this were a real study, you'd point `--note-dir` at your real clinical notes.
+Those can be either a local system filepath, or an S3 filepath, both are options.
 And the study's workflow would probably select notes more carefully than "the first ten.")
 
 ### Confirm the Data
