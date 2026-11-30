@@ -153,7 +153,8 @@ And the study's workflow would probably select notes more carefully than "the fi
 
 ### Confirm the Data
 
-Let's peek at the NLP results using the [DuckDB CLI](https://duckdb.org/docs/installation/):
+Let's peek at the NLP results using the DuckDB CLI (by installing cumulus-library, you've also
+got duckdb installed - how neat!):
 ```sh
 duckdb /tmp/example.duckdb "select note_ref, result.age from example_nlp__nlp_age_gpt_oss_120b"
 ```
